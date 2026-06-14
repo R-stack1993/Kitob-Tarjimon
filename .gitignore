@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Foydalanuvchi yuklagan / chiqarilgan fayllar
+output/
+*.tmp
+
+# Tarjima keshi
+.cache/
+translation_cache.json

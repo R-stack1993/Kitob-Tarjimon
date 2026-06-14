@@ -1,0 +1,14 @@
+# Kitob-Tarjimon — Python dependencies
+# Web UI
+streamlit>=1.36.0
+
+# OCR (matnni rasmdan o'qish)
+pytesseract>=0.3.10
+
+# Tarjima (bepul, Google Translate orqali)
+deep-translator>=1.11.4
+
+# Rasm ishlash
+Pillow>=10.3.0
+opencv-python-headless>=4.9.0.80
+numpy>=1.26.0
