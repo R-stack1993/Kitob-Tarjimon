@@ -13,7 +13,13 @@ from dataclasses import dataclass
 import pytesseract
 from PIL import Image
 
-from .config import OCR_SETTINGS, Language
+from .config import OCR_SETTINGS, Language, resolve_tesseract_cmd
+
+# Import paytida Tesseract bajariladigan faylini avtomatik aniqlaymiz.
+# Bu, ayniqsa, Windows'da PATH sozlanmagan bo'lsa ham ilovani ishlatadi.
+_TESSERACT_CMD = resolve_tesseract_cmd()
+if _TESSERACT_CMD:
+    pytesseract.pytesseract.tesseract_cmd = _TESSERACT_CMD
 
 
 @dataclass

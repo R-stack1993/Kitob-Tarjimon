@@ -92,6 +92,49 @@ OCR_SETTINGS = OCRSettings()
 RENDER_SETTINGS = RenderSettings()
 
 
+# Windows'da Tesseract odatda PATH'ga qo'shilmaydi. Quyidagi standart
+# joylarni avtomatik tekshiramiz, shunda foydalanuvchi qo'lda sozlamasa ham bo'ladi.
+TESSERACT_CMD_CANDIDATES: tuple[str, ...] = (
+    r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+    r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+    os.path.expanduser(r"~\AppData\Local\Tesseract-OCR\tesseract.exe"),
+    os.path.expanduser(r"~\AppData\Local\Programs\Tesseract-OCR\tesseract.exe"),
+    "/opt/homebrew/bin/tesseract",
+    "/usr/local/bin/tesseract",
+    "/usr/bin/tesseract",
+)
+
+
+def resolve_tesseract_cmd() -> str | None:
+    """Tesseract dasturining bajariladigan faylini topadi.
+
+    Tartib:
+        1. `TESSERACT_CMD` muhit o'zgaruvchisi (agar belgilangan bo'lsa).
+        2. Tizim PATH'idan (`shutil.which`).
+        3. Keng tarqalgan o'rnatish joylari (ayniqsa Windows uchun).
+
+    Returns:
+        Tesseract bajariladigan fayl yo'li yoki topilmasa None.
+        PATH'da topilsa ham yo'lni qaytaradi (None faqat hech narsa topilmaganda).
+    """
+    # 1) Muhit o'zgaruvchisi
+    env_cmd = os.environ.get("TESSERACT_CMD")
+    if env_cmd and os.path.isfile(env_cmd):
+        return env_cmd
+
+    # 2) PATH'da bormi?
+    in_path = shutil.which("tesseract")
+    if in_path:
+        return in_path
+
+    # 3) Standart joylar
+    for candidate in TESSERACT_CMD_CANDIDATES:
+        if os.path.isfile(candidate):
+            return candidate
+
+    return None
+
+
 def resolve_font_path() -> str | None:
     """Tizimda mavjud birinchi mos shriftni topadi.
 
